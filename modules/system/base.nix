@@ -23,7 +23,7 @@
     networking.hostName = host;
 
     # 系统状态版本：与安装时机绑定,确定后不要再改
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
 
     # Wayland / OpenGL 图形栈(所有机器都需要)
     hardware.graphics.enable = true;
