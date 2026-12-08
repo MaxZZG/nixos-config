@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   # nixvim:声明式 Neovim。插件由 Nix 构建进 derivation,可复现、完全可控,
-  # 不再运行时 git 克隆。所有配置写在这里(原生 lua 用 extraConfigLua 追加)。
+  # 不再运行时 git 克隆。原生 lua 用 extraConfigLua 追加。
   programs.nixvim = {
     enable = true;
     nixpkgs.source = pkgs.path;   # 显式用当前(镜像) nixpkgs 构建;pkgs 在 home 模块可用,inputs 不可用

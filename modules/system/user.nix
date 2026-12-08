@@ -1,4 +1,4 @@
-{ inputs, username, ... }:
+{ inputs, username, roles, ... }:
 {
   # home-manager 集成(作为 NixOS 模块引入)
   imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -17,6 +17,8 @@
   home-manager = {
     useUserPackages = true;
     useGlobalPkgs = true;
+    # home 模块默认拿不到 NixOS 的 specialArgs,这里把本机角色转传给 home 侧的发现器。
+    extraSpecialArgs = { inherit roles; };
     users.${username} = {
       imports = [ ../home/default.nix (inputs.nixvim.homeModules.nixvim or inputs.nixvim.homeModules.default) ];
       home.username = username;

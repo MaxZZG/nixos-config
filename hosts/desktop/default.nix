@@ -16,4 +16,6 @@
   # 本机专属 niri 配置：追加到 ~/.config/niri/config.kdl 末尾(output / cursor 等因机而异的设置)。
   # 桌面机显示器各异,暂留空让 niri 用默认;固定某显示器 scale / 位置后再填到此处。
   my.niri.extraConfig = "";
+
+  # 本机角色(开发机)声明在同目录 roles.nix。
 }

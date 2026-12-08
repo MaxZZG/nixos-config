@@ -30,8 +30,7 @@
     }
   '';
 
-  # 本机为高性能/大磁盘机型:额外安装重型软件(串流/录屏/虚拟机等),见 modules/features/heavy
-  my.highPerformance = true;
+  # 本机角色(高性能机型 + 开发机)声明在同目录 roles.nix。
 
   # ===================== Nvidia RTX3050 PRIME Offload 核心 =====================
   hardware.nvidia = {

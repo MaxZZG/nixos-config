@@ -9,15 +9,6 @@
     description = "追加到本机 niri config.kdl 末尾的内容(output / cursor 等因机而异的设置)。";
   };
 
-  # 自定义 option：本机是否为高性能/大磁盘机型。
-  # 由各 host 的 default.nix 设置;modules/features/heavy 经 osConfig 读取,门控重型软件。
-  # 低配/小盘机不设置(默认 false),重型软件完全不安装。
-  options.my.highPerformance = lib.mkOption {
-    type = lib.types.bool;
-    default = false;
-    description = "本机是否为高性能/大磁盘机型;true 时通过 modules/features/heavy 额外安装重型软件。";
-  };
-
   config = {
     # 主机名 = hosts/ 下的目录名(flake 通过 specialArgs.host 传入)
     networking.hostName = host;
