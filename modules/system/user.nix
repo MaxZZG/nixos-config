@@ -17,8 +17,8 @@
   home-manager = {
     useUserPackages = true;
     useGlobalPkgs = true;
-    # home 模块默认拿不到 NixOS 的 specialArgs,这里把本机角色转传给 home 侧的发现器。
-    extraSpecialArgs = { inherit roles; };
+    # home 模块默认拿不到 NixOS 的 specialArgs,这里把 inputs 与本机角色转传给 home 侧。
+    extraSpecialArgs = { inherit inputs roles; };
     users.${username} = {
       imports = [ ../home/default.nix (inputs.nixvim.homeModules.nixvim or inputs.nixvim.homeModules.default) ];
       home.username = username;

@@ -13,6 +13,12 @@
     nixvim = {
       url = "git+https://git.nju.edu.cn/nix-mirror/nixvim.git?ref=main&shallow=1";
     };
+
+    # 微信
+    wechat = {
+      url = "github:MaxZZG/wechat";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

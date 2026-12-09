@@ -10,12 +10,24 @@
     # 2) 系统 + home-manager + 所有功能(共享)
     ../../modules/system
     # 3) 机型共享配置：从 laptop / desktop / minipc / convertible 里选一个
-    ../../modules/host-types/laptop.nix
+    ../../modules/host-types/desktop.nix
   ];
 
   # 本机专属 niri 配置：追加到 ~/.config/niri/config.kdl 末尾(output / cursor 等因机而异的设置)
   my.niri.extraConfig = ''
-    output "eDP-1" {
+    output "DP-1" {
+        scale 2.0
+        hot-corners {
+            off
+        }
+    }
+    output "DP-2" {
+        scale 2.0
+        hot-corners {
+            off
+        }
+    }
+    output "DP-3" {
         scale 2.0
         hot-corners {
             off
@@ -25,29 +37,19 @@
 
   # 本机角色(高性能机型)声明在同目录 roles.nix。
 
-  # ===================== Nvidia RTX3050 PRIME Offload 核心 =====================
+  # ===================== Nvidia RTX5060Ti(单卡直连,无 PRIME) =====================
+  # 本机只有一张 5060 Ti、没有核显,不需要 PRIME offload / nvidiaBusId / nvidia-offload 命令。
+  # RTX 50 系(Blackwell)需要 open kernel modules,open 必须为 true。
   hardware.nvidia = {
-    open = false;
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    powerManagement.finegrained = true; # 空闲自动关闭独显,省电
-
-    prime = {
-      offload = {
-        enable = true;
-        enableOffloadCmd = true; # 生成 nvidia-offload 包装命令
-      };
-      # 这里改成你 lspci 查到的真实PCI ID！
-      amdgpuBusId = "PCI:6:0:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };
-
-    nvidiaSettings = true; # 带 nvidia-settings 工具
+    open = true;
+    modesetting.enable = true;      # Wayland(niri) 需要
+    powerManagement.enable = true;  # 单卡直连,保持省电;finegrained 是 offload 场景专用,去掉
+    nvidiaSettings = true;          # 带 nvidia-settings 工具
     # package = config.boot.kernelPackages.nvidiaPackages.unstable; # 驱动版本不够时打开
   };
 
   # Xorg 配置(如果你用X11;Wayland 不需要这行,但写上无害)
-  services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
+  services.xserver.videoDrivers = [ "nvidia" ];
   
   # 可选：nouveau自动黑名单,nvidia模块会自动处理,这里兜底
   boot.blacklistedKernelModules = [ "nouveau" ];

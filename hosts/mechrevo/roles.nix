@@ -6,4 +6,5 @@
 [
   "high-performance"
   "development"
+  "social"
 ]

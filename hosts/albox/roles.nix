@@ -2,4 +2,6 @@
 # 决定导入 modules/features/ 下哪些角色目录;可用角色 = 那里除 common 外的目录名。
 [
   "high-performance"
+  "development"
+  "social"
 ]
