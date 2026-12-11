@@ -34,7 +34,7 @@
 
   # ===================== Nvidia RTX3050 PRIME Offload 核心 =====================
   hardware.nvidia = {
-    open = false;
+    open = true;
     modesetting.enable = true;
     powerManagement.enable = true;
     powerManagement.finegrained = true; # 空闲自动关闭独显,省电

@@ -8,9 +8,6 @@ in
   # 重型软件(用户态):串流/录屏/虚拟机/本地大模型。
   # 需要系统级支持(服务/用户组)的放同目录 nixos.nix。
   home.packages = with pkgs; [
-    moonlight-qt # 远程串流客户端(连 Windows 端的 Sunshine 进行远程工作)
-    obs-studio   # 录屏/直播
-    qemu         # 虚拟机(含 qemu-system-x86_64 等用户态二进制)
     ollamaCuda   # 本地大模型运行时(CUDA 加速版),模型存 ~/.ollama
   ];
 

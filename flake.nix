@@ -42,7 +42,7 @@
       #
       # 角色声明：每个 host 目录需含 roles.nix,内容是字符串列表(纯数据,不是模块),例如：
       #   [ "high-performance" "development" ]
-      # 可用角色 = modules/features/ 下除 common 外的目录名。没有该文件时视为 []。
+      # 可用角色 = modules/features/ 下除 _common 外的目录名。没有该文件时视为 []。
       hostsDir = ./hosts;
       isHost = name: type: type == "directory" && !(nixpkgs.lib.hasPrefix "_" name);
       hostNames = builtins.attrNames (
